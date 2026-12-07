@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Community Resource Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER: logo placeholder, site name, navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🏛️</span>
+        <span class="brand-name">Barangay Community Resource Portal</span>
+      </div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#resources">Available Resources</a>
+        <a href="#request">Request Equipment</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Borrow Community Resources, Made Easy.</h1>
+        <p>Residents can request and reserve barangay-owned equipment for birthdays,
+           meetings, sports events, and community gatherings, without visiting the barangay hall first.</p>
+        <a href="#request" class="btn btn-gold">Request Equipment</a>
+      </div>
+    </section>
+
+    <!-- AVAILABLE RESOURCES: cards are created by script.js -->
+    <section id="resources" class="section">
+      <div class="container">
+        <h2 class="section-title">Available Resources</h2>
+        <p class="section-sub">Sample inventory for demonstration purposes only.</p>
+        <div id="resourceGrid" class="resource-grid"></div>
+      </div>
+    </section>
+
+    <!-- REQUEST FORM SECTION -->
+    <section id="request" class="section section-alt">
+      <div class="container narrow">
+        <h2 class="section-title">Equipment Borrowing Request</h2>
+        <p class="section-sub">Fields marked with * are required.</p>
+
+        <!-- Error messages appear here (script.js fills this box) -->
+        <div id="errorBox" class="error-box" role="alert" hidden></div>
+
+        <form id="requestForm" class="form-card">
+
+          <fieldset>
+            <legend>Resident Information</legend>
+            <div class="form-group">
+              <label for="fullName">Resident's Full Name *</label>
+              <input type="text" id="fullName" required placeholder="e.g., Juan Dela Cruz">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact">Contact Number *</label>
+                <input type="tel" id="contact" required pattern="[0-9+\- ]{7,15}"
+                       title="Enter a valid phone number (digits only, 7 to 15 characters)"
+                       placeholder="e.g., 09123456789">
+              </div>
+              <div class="form-group">
+                <label for="address">Purok / Street Address *</label>
+                <input type="text" id="address" required placeholder="e.g., Purok 3, Rizal St.">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Event Details</legend>
+            <div class="form-group">
+              <label for="eventName">Event Name *</label>
+              <input type="text" id="eventName" required placeholder="e.g., Maria's 18th Birthday">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="eventType">Event Type *</label>
+                <select id="eventType" required>
+                  <option value="">-- Select event type --</option>
+                  <option>Birthday</option>
+                  <option>Wedding</option>
+                  <option>Community Gathering</option>
+                  <option>Barangay Meeting</option>
+                  <option>Sports Event</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Event Date *</label>
+                <input type="date" id="eventDate" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="attendees">Expected Number of Attendees *</label>
+              <input type="number" id="attendees" min="1" required placeholder="e.g., 50">
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Equipment Selection</legend>
+            <p class="hint">Tick an item to enable its quantity box.</p>
+            <!-- Equipment rows are created by script.js -->
+            <div id="equipmentList" class="equipment-list"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Borrowing and Return Dates</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="borrowDate">Borrowing Date *</label>
+                <input type="date" id="borrowDate" required>
+              </div>
+              <div class="form-group">
+                <label for="returnDate">Expected Return Date *</label>
+                <input type="date" id="returnDate" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="purpose">Purpose / Additional Information</label>
+              <textarea id="purpose" rows="4" placeholder="Anything the barangay staff should know?"></textarea>
+            </div>
+          </fieldset>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-navy">Submit Borrowing Request</button>
+            <button type="reset" class="btn btn-outline">Reset Form</button>
+          </div>
+        </form>
+
+        <!-- CONFIRMATION CARD: hidden until a valid submission -->
+        <div id="confirmation" class="confirmation" hidden>
+          <h3>✅ Request Submitted for Review</h3>
+          <p class="notice">Your request has been submitted and is <strong>awaiting approval from barangay staff</strong>.
+             This is not yet a confirmed reservation.</p>
+          <dl id="confirmationDetails" class="details"></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Success notification (toast) -->
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <footer class="site-footer">
+    <p>Barangay Community Resource Portal &copy; 2026 | Laboratory Activity 3 (sample project, no real reservations)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
